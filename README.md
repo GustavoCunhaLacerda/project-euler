@@ -8,7 +8,13 @@
 
 **Soluções elegantes e otimizadas para problemas de matemática computacional**
 
-<img src="https://projecteuler.net/themes/logo_default.png" alt="Project Euler" width="200"/>
+<br>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Leonhard_Euler_2.jpg" alt="Leonhard Euler" width="280" style="border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.4);"/>
+
+<br>
+
+*"Read Euler, read Euler, he is the master of us all."* — Laplace
 
 ---
 
@@ -134,7 +140,9 @@ Este projeto está licenciado sob a **MIT License** — veja o arquivo [LICENSE]
 
 <div align="center">
 
-*"The mathematician does not study pure mathematics because it is useful; he studies it because he delights in it and he delights in it because it is beautiful."*
+*"The mathematician does not study pure mathematics because it is useful; he studies it because he delights in it, and he delights in it because it is beautiful."*
 — Henri Poincaré
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Leonhard_Euler_by_Handmann.png/220px-Leonhard_Euler_by_Handmann.png" alt="Euler" width="80"/>
 
 </div>
