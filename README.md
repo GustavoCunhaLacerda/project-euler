@@ -74,6 +74,32 @@ for f in 001-050/*.py; do python "$f"; done
 - Python 3.12+
 - Sem dependências externas (apenas stdlib)
 
+## 🖥 CLI
+
+O projeto inclui um CLI interativo para rodar e analisar os problemas.
+
+```bash
+pip install inquirer
+python cli.py
+```
+
+### Funcionalidades
+
+| Comando | Descrição |
+|---------|-----------|
+| **benchmark** | Executa o problema e mostra tempo + pico de memória |
+| **info** | Mostra metadados e código-fonte do arquivo |
+| **novo problema** | Detecta o próximo número na pasta e cria o arquivo |
+
+### Navegação
+
+- Menus interativos com setas para selecionar modo, pasta e problema
+- `..` para voltar ao nível anterior
+- Após execução: `Enter` volta, `r` reroda, `x`/`Esc` sai
+- Erros de execução são capturados sem derrubar o CLI
+
+---
+
 ## 📊 Progresso
 
 | Bloco | Resolvidos | Dificuldade |
