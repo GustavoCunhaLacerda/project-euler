@@ -21,7 +21,11 @@ Uso:
     python cli.py
 """
 
-import os, sys, time, tracemalloc, re, inquirer, readchar
+import os, sys, time, tracemalloc, re, textwrap, warnings, inquirer, readchar
+import requests
+from bs4 import BeautifulSoup
+
+warnings.filterwarnings('ignore', message='Unverified HTTPS request')
 
 # Diretório raiz do projeto (onde este script está)
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -103,9 +107,28 @@ def show_info(filepath, problem):
     print(f"{'─'*40}")
 
 
+def fetch_problem_description(num):
+    """Faz scraping da descrição do problema no site do Project Euler.
+
+    Args:
+        num: número do problema
+
+    Returns:
+        Tupla (titulo, descricao) ou (None, None) se falhar
+    """
+    try:
+        r = requests.get(f'https://projecteuler.net/problem={num}', verify=False, timeout=10)
+        soup = BeautifulSoup(r.text, 'html.parser')
+        title = soup.find('h2').get_text().strip()
+        content = soup.find('div', class_='problem_content').get_text(separator='\n').strip()
+        return title, content
+    except Exception:
+        return None, None
+
+
 def create_problem(folder):
     """Cria o próximo arquivo de problema na pasta selecionada.
-    O arquivo é criado com uma docstring template.
+    Faz scraping do enunciado no Project Euler e inclui como docstring.
 
     Args:
         folder: nome da pasta onde criar o problema
@@ -113,9 +136,18 @@ def create_problem(folder):
     num = next_problem_number(folder)
     filename = f"problem{num}.py"
     filepath = os.path.join(BASE, folder, filename)
-    with open(filepath, 'w') as f:
-        f.write(f'"""Problem {num}"""\n\n')
-    print(f"Criado: {filepath}")
+
+    print(f"Buscando enunciado do problema {num}...")
+    title, description = fetch_problem_description(num)
+
+    with open(filepath, 'w', encoding='utf-8') as f:
+        if title and description:
+            f.write(f'"""\nProblem {num}: {title}\n\n{description}\n"""\n\n')
+            print(f"Criado: {filename} ({title})")
+        else:
+            f.write(f'"""Problem {num}"""\n\n')
+            print(f"Criado: {filename} (sem descricao - falha na conexao)")
+
     input("\nEnter para continuar...")
 
 
