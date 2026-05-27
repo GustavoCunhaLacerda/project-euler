@@ -12,6 +12,7 @@ There exists exactly one Pythagorean triplet for which $a + b + c = 1000$.
 Find the product $abc$.
 """
 
+import math
 
 def getABC(n):
   a = 1
@@ -20,12 +21,13 @@ def getABC(n):
   for a in range(n):
     for b in range(a, n):
       for c in range(b, n):
-        mult = (a**2) * (b**2)
-        summ = a + b + c
-        if mult == (c**2) and summ == n:
-          return a,b,c
+        if a+b+c == n and a != 0 and b != 0 and c != 0:
+          mult = (a**2) + (b**2)
+          if mult == (c**2):
+            return a,b,c
 
-print(getABC(10_000))
+print(getABC(1_000))
+print(math.prod(getABC(1_000)))
         
 
 
